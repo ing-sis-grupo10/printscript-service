@@ -37,13 +37,13 @@ dependencies {
 	testImplementation 'org.springframework.boot:spring-boot-starter-actuator-test'
 	testImplementation 'org.springframework.boot:spring-boot-starter-webmvc-test'
 	testRuntimeOnly 'org.junit.platform:junit-platform-launcher'
-	implementation 'ar.edu.austral.ingsis.printscript:printscript-lexer:1.1.1'
-	implementation 'ar.edu.austral.ingsis.printscript:printscript-parser:1.1.1'
-	implementation 'ar.edu.austral.ingsis.printscript:printscript-ast:1.1.1'
-	implementation 'ar.edu.austral.ingsis.printscript:printscript-common:1.1.1'
-	implementation 'ar.edu.austral.ingsis.printscript:printscript-interpreter:1.1.1'
-	implementation 'ar.edu.austral.ingsis.printscript:printscript-formatter:1.1.1'
-	implementation 'ar.edu.austral.ingsis.printscript:printscript-analyzer:1.1.1'
+	implementation 'ar.edu.austral.ingsis.printscript:printscript-lexer:3.1.0'
+	implementation 'ar.edu.austral.ingsis.printscript:printscript-parser:3.1.0'
+	implementation 'ar.edu.austral.ingsis.printscript:printscript-ast:3.1.0'
+	implementation 'ar.edu.austral.ingsis.printscript:printscript-common:3.1.0'
+	implementation 'ar.edu.austral.ingsis.printscript:printscript-interpreter:3.1.0'
+	implementation 'ar.edu.austral.ingsis.printscript:printscript-formatter:3.1.0'
+	implementation 'ar.edu.austral.ingsis.printscript:printscript-analyzer:3.1.0'
 }
 
 tasks.named('test') {
