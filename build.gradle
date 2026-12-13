@@ -20,24 +20,31 @@ java {
 	}
 }
 
+// Las librerías de printscript y de language-core están en GitHub Packages, que siempre pide
+// credenciales (aunque el paquete sea público).
 repositories {
 	mavenCentral()
-	maven {
-		url = uri('https://maven.pkg.github.com/ing-sis-grupo10/printscript')
-		credentials {
-			username = project.findProperty('gpr.user') ?: System.getenv('GITHUB_ACTOR')
-			password = project.findProperty('gpr.key') ?: System.getenv('GITHUB_TOKEN')
+	['printscript', 'language-core'].each { repo ->
+		maven {
+			url = uri("https://maven.pkg.github.com/ing-sis-grupo10/${repo}")
+			credentials {
+				username = project.findProperty('gpr.user') ?: System.getenv('GITHUB_ACTOR')
+				password = project.findProperty('gpr.key') ?: System.getenv('GITHUB_TOKEN')
+			}
 		}
 	}
 }
 
 def printscriptVersion = '3.1.0'
+def languageCoreVersion = '1.0.0'
 
 dependencies {
 	implementation 'org.springframework.boot:spring-boot-starter-actuator'
 	implementation 'org.springframework.boot:spring-boot-starter-webmvc'
+	implementation "ar.edu.austral.grupo10.language:language-core:${languageCoreVersion}"
 	testImplementation 'org.springframework.boot:spring-boot-starter-actuator-test'
 	testImplementation 'org.springframework.boot:spring-boot-starter-webmvc-test'
+	testImplementation "ar.edu.austral.grupo10.language:language-tck:${languageCoreVersion}"
 	testRuntimeOnly 'org.junit.platform:junit-platform-launcher'
 	implementation "ar.edu.austral.ingsis.printscript:printscript-lexer:${printscriptVersion}"
 	implementation "ar.edu.austral.ingsis.printscript:printscript-parser:${printscriptVersion}"
@@ -46,6 +53,15 @@ dependencies {
 	implementation "ar.edu.austral.ingsis.printscript:printscript-interpreter:${printscriptVersion}"
 	implementation "ar.edu.austral.ingsis.printscript:printscript-formatter:${printscriptVersion}"
 	implementation "ar.edu.austral.ingsis.printscript:printscript-analyzer:${printscriptVersion}"
+}
+
+// La versión de printscript llega al servicio (implementationVersion de /info) desde la misma
+// variable que las dependencias: no se puede desincronizar.
+tasks.named('processResources') {
+	inputs.property('printscriptVersion', printscriptVersion)
+	filesMatching('printscript-version.properties') {
+		expand(printscriptVersion: printscriptVersion)
+	}
 }
 
 tasks.named('test') {

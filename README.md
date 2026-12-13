@@ -5,13 +5,21 @@ analiza (lint), formatea, ejecuta y testea usando las librerías de
 [printscript](https://github.com/ing-sis-grupo10/printscript). No guarda estado: cada pedido trae todo
 lo que necesita.
 
-El contrato HTTP está documentado en `snippet-searcher-infra/docs/contracts.md`.
+Implementa el contrato de los servicios de lenguaje (`snippet-searcher-infra/docs/contracts.md`) con la
+librería [language-core](https://github.com/ing-sis-grupo10/language-core): los endpoints, la validación
+de los pedidos y los errores los pone language-core, y este servicio solo tiene lo propio de PrintScript.
+
+| Clase | Qué hace |
+|---|---|
+| `PrintScriptEngine` | Implementa `LanguageEngine`: llama al lexer, parser, analyzer, formatter e intérprete de printscript |
+| `RulesMapper` | El catálogo de reglas de cada versión de PrintScript y su traducción a las reglas de la librería |
+| `PrintscriptServiceApplication` | Declara el engine como bean; con eso language-core registra los endpoints |
 
 ## Requisitos
 
 - Java 21
-- Credenciales para leer GitHub Packages (las librerías de printscript se descargan de ahí). En
-  `~/.gradle/gradle.properties`:
+- Credenciales para leer GitHub Packages (las librerías de printscript y de language-core se descargan
+  de ahí). En `~/.gradle/gradle.properties`:
 
   ```properties
   gpr.user=<usuario de GitHub>
@@ -27,6 +35,14 @@ El contrato HTTP está documentado en `snippet-searcher-infra/docs/contracts.md`
 ./gradlew build     # compila, corre los chequeos e instala el hook de pre-commit
 ./gradlew check     # tests + Spotless + Checkstyle + SpotBugs + cobertura (mínimo 80%)
 ```
+
+## Tests
+
+| Test | Qué prueba |
+|---|---|
+| `PrintScriptContractTest` | El kit de tests de contrato (TCK) de language-core: que el servicio se comporta igual que cualquier otro lenguaje |
+| `PrintScriptEngineCasesTest` | Que PrintScript valida, lintea, formatea y ejecuta bien. Un caso por carpeta en `src/test/resources/cases/<operación>/<versión>/<caso>/`, con `input.ps`, `rules.json` o `inputs.json` opcionales y `expected.json` (o `expected.ps`) |
+| `RulesMapperTest` | Que sin reglas el servicio se comporta igual que PrintScript sin configuración |
 
 ## Docker
 

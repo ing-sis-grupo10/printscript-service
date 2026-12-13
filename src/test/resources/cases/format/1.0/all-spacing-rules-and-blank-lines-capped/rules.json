@@ -1,0 +1,7 @@
+[
+  { "name": "declaration_space_before_colon", "enabled": true, "value": true },
+  { "name": "declaration_space_after_colon", "enabled": true, "value": true },
+  { "name": "assignment_space_before_equals", "enabled": true, "value": true },
+  { "name": "assignment_space_after_equals", "enabled": true, "value": true },
+  { "name": "println_new_lines_after_call", "enabled": true, "value": 5 }
+]

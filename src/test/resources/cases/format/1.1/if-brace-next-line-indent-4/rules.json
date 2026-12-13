@@ -1,0 +1,4 @@
+[
+  { "name": "if_brace_same_line", "enabled": true, "value": false },
+  { "name": "if_indent_size", "enabled": true, "value": 4 }
+]
