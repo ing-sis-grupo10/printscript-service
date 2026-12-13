@@ -1,0 +1,4 @@
+[
+  { "name": "identifier_format", "enabled": true, "value": "snake_case" },
+  { "name": "println_identifier_or_literal_only", "enabled": false, "value": null }
+]

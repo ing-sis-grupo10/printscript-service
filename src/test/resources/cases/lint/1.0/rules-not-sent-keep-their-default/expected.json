@@ -1,0 +1,6 @@
+[ {
+  "rule" : "println_identifier_or_literal_only",
+  "message" : "println solo puede recibir un identificador o un literal, no una expresión",
+  "line" : 2,
+  "column" : 9
+} ]

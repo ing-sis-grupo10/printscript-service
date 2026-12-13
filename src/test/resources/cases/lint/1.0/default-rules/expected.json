@@ -1,0 +1,11 @@
+[ {
+  "rule" : "identifier_format",
+  "message" : "El identificador 'my_var' no respeta CAMEL_CASE",
+  "line" : 1,
+  "column" : 1
+}, {
+  "rule" : "println_identifier_or_literal_only",
+  "message" : "println solo puede recibir un identificador o un literal, no una expresión",
+  "line" : 2,
+  "column" : 9
+} ]

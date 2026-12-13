@@ -1,0 +1,6 @@
+[ {
+  "rule" : null,
+  "message" : "Se esperaba un número, string o identificador",
+  "line" : 1,
+  "column" : 17
+} ]

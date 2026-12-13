@@ -1,4 +1,6 @@
 /gradlew text eol=lf
 /hooks/* text eol=lf
+# Los casos de test se comparan byte a byte con la salida del engine (LF): sin CRLF en Windows.
+/src/test/resources/cases/** text eol=lf
 *.bat text eol=crlf
 *.jar binary
