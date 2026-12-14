@@ -1,0 +1,4 @@
+# Se suma al application.yaml del servicio. Los tests que no prueban la cola no necesitan Redis.
+language:
+  worker:
+    enabled: false

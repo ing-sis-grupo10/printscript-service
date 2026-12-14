@@ -36,12 +36,27 @@ de los pedidos y los errores los pone language-core, y este servicio solo tiene 
 ./gradlew check     # tests + Spotless + Checkstyle + SpotBugs + cobertura (mínimo 80%)
 ```
 
+## Trabajos por cola
+
+Además de responder por HTTP, el servicio procesa pedidos de lint, formato y tests de Redis Streams
+(`lint-requests.printscript`, `format-requests.printscript` y `test-requests.printscript`). Los workers los
+trae language-core: acá solo se agrega la dependencia de Redis. Su README explica los reintentos y qué pasa si
+un worker se cae.
+
+| Variable de entorno | Para qué | Por defecto |
+|---|---|---|
+| `SPRING_DATA_REDIS_HOST` | Host de Redis | `localhost` |
+| `SPRING_DATA_REDIS_PORT` | Puerto de Redis | `6379` |
+
+Sin Redis el servicio arranca y responde por HTTP igual; los workers reintentan la conexión.
+
 ## Tests
 
 | Test | Qué prueba |
 |---|---|
 | `PrintScriptContractTest` | El kit de tests de contrato (TCK) de language-core: que el servicio se comporta igual que cualquier otro lenguaje |
 | `PrintScriptEngineCasesTest` | Que PrintScript valida, lintea, formatea y ejecuta bien. Un caso por carpeta en `src/test/resources/cases/<operación>/<versión>/<caso>/`, con `input.ps`, `rules.json` o `inputs.json` opcionales y `expected.json` (o `expected.ps`) |
+| `PrintScriptWorkerTest` | Que cada operación funciona por la cola, contra un Redis real. Un caso por carpeta en `src/test/resources/cases/worker/<caso>/`. Necesita Docker andando; sin Docker se saltea |
 | `RulesMapperTest` | Que sin reglas el servicio se comporta igual que PrintScript sin configuración |
 
 ## Docker

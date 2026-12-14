@@ -27,4 +27,9 @@ class PrintScriptEngineInfoTest {
         assertEquals("printscript", engine.info().language());
         assertEquals("1.1", engine.info().defaultVersion());
     }
+
+    @Test
+    void filesUseThePrintScriptExtension() {
+        assertEquals("ps", engine.info().extension());
+    }
 }

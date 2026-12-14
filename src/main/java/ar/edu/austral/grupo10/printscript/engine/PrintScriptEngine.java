@@ -50,7 +50,11 @@ public class PrintScriptEngine implements LanguageEngine {
         List<String> versions = Arrays.stream(Version.values()).map(Version::label).toList();
         this.info =
                 new LanguageInfo(
-                        "printscript", versions, Version.latest().label(), printscriptVersion);
+                        "printscript",
+                        versions,
+                        Version.latest().label(),
+                        printscriptVersion,
+                        "ps");
     }
 
     @Override

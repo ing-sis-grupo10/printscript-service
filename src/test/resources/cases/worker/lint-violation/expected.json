@@ -1,0 +1,18 @@
+{
+  "stream": "lint-results",
+  "message": {
+    "language": "printscript",
+    "snippetId": "s1",
+    "revision": 2,
+    "status": "INVALID",
+    "violations": [
+      {
+        "rule": "identifier_format",
+        "message": "El identificador 'my_var' no respeta CAMEL_CASE",
+        "line": 1,
+        "column": 1
+      }
+    ],
+    "error": null
+  }
+}

@@ -1,0 +1,9 @@
+{
+  "stream": "lint-requests.printscript",
+  "message": {
+    "snippetId": "s1",
+    "revision": 2,
+    "content": "let my_var: string = 'a';",
+    "version": "1.1"
+  }
+}
