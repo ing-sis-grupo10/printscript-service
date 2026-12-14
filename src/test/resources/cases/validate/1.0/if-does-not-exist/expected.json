@@ -1,0 +1,16 @@
+[ {
+  "rule" : null,
+  "message" : "Tipo desconocido: boolean",
+  "line" : 1,
+  "column" : 8
+}, {
+  "rule" : null,
+  "message" : "Expected ASSIGN but found LEFT_PAREN",
+  "line" : 2,
+  "column" : 4
+}, {
+  "rule" : null,
+  "message" : "No se esperaba: }",
+  "line" : 2,
+  "column" : 22
+} ]

@@ -1,0 +1,6 @@
+[ {
+  "rule" : "read_input_identifier_or_literal_only",
+  "message" : "readInput solo puede recibir un identificador o un literal, no una expresión",
+  "line" : 1,
+  "column" : 30
+} ]

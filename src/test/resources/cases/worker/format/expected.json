@@ -1,0 +1,11 @@
+{
+  "stream": "format-results",
+  "message": {
+    "language": "printscript",
+    "snippetId": "s1",
+    "revision": 2,
+    "status": "DONE",
+    "content": "let x: number = 5;",
+    "error": null
+  }
+}

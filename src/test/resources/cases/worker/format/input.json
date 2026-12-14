@@ -1,0 +1,26 @@
+{
+  "stream": "format-requests.printscript",
+  "message": {
+    "snippetId": "s1",
+    "revision": 2,
+    "content": "let x:number=5;",
+    "version": "1.1",
+    "rules": [
+      {
+        "name": "declaration_space_after_colon",
+        "enabled": true,
+        "value": true
+      },
+      {
+        "name": "assignment_space_before_equals",
+        "enabled": true,
+        "value": true
+      },
+      {
+        "name": "assignment_space_after_equals",
+        "enabled": true,
+        "value": true
+      }
+    ]
+  }
+}
