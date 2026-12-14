@@ -36,14 +36,18 @@ repositories {
 }
 
 def printscriptVersion = '3.1.0'
-def languageCoreVersion = '1.0.0'
+def languageCoreVersion = '1.1.0'
 
 dependencies {
 	implementation 'org.springframework.boot:spring-boot-starter-actuator'
 	implementation 'org.springframework.boot:spring-boot-starter-webmvc'
+	// Con Redis en el classpath, language-core activa los workers de la cola.
+	implementation 'org.springframework.boot:spring-boot-starter-data-redis'
 	implementation "ar.edu.austral.grupo10.language:language-core:${languageCoreVersion}"
 	testImplementation 'org.springframework.boot:spring-boot-starter-actuator-test'
 	testImplementation 'org.springframework.boot:spring-boot-starter-webmvc-test'
+	testImplementation 'org.springframework.boot:spring-boot-testcontainers'
+	testImplementation 'org.testcontainers:testcontainers-junit-jupiter'
 	testImplementation "ar.edu.austral.grupo10.language:language-tck:${languageCoreVersion}"
 	testRuntimeOnly 'org.junit.platform:junit-platform-launcher'
 	implementation "ar.edu.austral.ingsis.printscript:printscript-lexer:${printscriptVersion}"

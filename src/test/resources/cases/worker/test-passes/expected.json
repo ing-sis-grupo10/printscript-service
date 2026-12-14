@@ -1,0 +1,14 @@
+{
+  "stream": "test-results",
+  "message": {
+    "language": "printscript",
+    "snippetId": "s1",
+    "revision": 2,
+    "testId": "t1",
+    "passed": true,
+    "outputs": [
+      "Hello Ana"
+    ],
+    "error": null
+  }
+}
