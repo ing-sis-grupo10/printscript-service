@@ -1,24 +1,22 @@
 package ar.edu.austral.grupo10.printscript.engine;
 
-import ar.edu.austral.grupo10.language.engine.ExecutionResult;
+import ar.edu.austral.grupo10.language.engine.Console;
 import ar.edu.austral.grupo10.language.engine.LanguageEngine;
 import ar.edu.austral.grupo10.language.engine.LanguageInfo;
 import ar.edu.austral.grupo10.language.engine.Problem;
 import ar.edu.austral.grupo10.language.engine.RuleDefinition;
 import ar.edu.austral.grupo10.language.engine.Rules;
-import java.io.ByteArrayOutputStream;
 import java.io.PrintStream;
 import java.io.StringReader;
 import java.io.StringWriter;
 import java.nio.charset.StandardCharsets;
-import java.util.ArrayDeque;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.Comparator;
-import java.util.Deque;
 import java.util.Iterator;
 import java.util.List;
 import java.util.Map;
+import java.util.Optional;
 import printscript.analyzer.PrintScriptAnalyzer;
 import printscript.analyzer.rules.LintRule;
 import printscript.ast.Statement;
@@ -29,7 +27,6 @@ import printscript.common.result.Result;
 import printscript.common.result.Severity;
 import printscript.formatter.FormatterFactory;
 import printscript.interpreter.InterpreterFactory;
-import printscript.interpreter.runtime.InputSource;
 import printscript.lexer.LexerFactory;
 import printscript.parser.ParserFactory;
 
@@ -118,42 +115,27 @@ public class PrintScriptEngine implements LanguageEngine {
         return out.toString();
     }
 
-    // Se corta en el primer error. Si faltan inputs, también es un error de ejecución.
+    // Se corta en el primer error. El intérprete avanza de a una sentencia, así que cada salida
+    // llega a la consola antes de ejecutar la siguiente.
     @Override
-    public ExecutionResult execute(String content, String version, List<String> inputs) {
+    public Optional<String> run(String content, String version, Console console) {
         Version parsed = Version.from(version);
-        ByteArrayOutputStream buffer = new ByteArrayOutputStream();
-        PrintStream out = new PrintStream(buffer, true, StandardCharsets.UTF_8);
-        Deque<String> pending = new ArrayDeque<>(inputs);
-        InputSource input =
-                prompt -> {
-                    if (pending.isEmpty()) {
-                        throw new MissingInputException(prompt);
-                    }
-                    return pending.poll();
-                };
-        String error = null;
-        try {
+        LineOutputStream lines = new LineOutputStream(console::print);
+        try (PrintStream out = new PrintStream(lines, true, StandardCharsets.UTF_8)) {
             Iterator<Result<Statement>> statements =
-                    InterpreterFactory.create(parse(content, parsed), parsed, out, input);
-            while (statements.hasNext() && error == null) {
+                    InterpreterFactory.create(parse(content, parsed), parsed, out, console::read);
+            while (statements.hasNext()) {
                 if (statements.next() instanceof Failure<Statement> failure) {
-                    error = failure.diagnostics().get(0).message();
+                    return Optional.of(failure.diagnostics().get(0).message());
                 }
             }
-        } catch (MissingInputException e) {
-            error = e.getMessage();
+            return Optional.empty();
         }
-        return new ExecutionResult(lines(buffer.toString(StandardCharsets.UTF_8)), error);
     }
 
     private static Iterator<Result<Statement>> parse(String content, Version version) {
         return ParserFactory.create(
                 LexerFactory.create(new StringReader(content), version), version);
-    }
-
-    private static List<String> lines(String output) {
-        return output.isEmpty() ? List.of() : List.of(output.split("\\R"));
     }
 
     // PrintScript cuenta líneas y columnas desde 0; el contrato, desde 1.
@@ -163,15 +145,5 @@ public class PrintScriptEngine implements LanguageEngine {
                 diagnostic.message(),
                 diagnostic.span().start().line() + 1,
                 diagnostic.span().start().column() + 1);
-    }
-
-    /** El programa pidió un input y no quedaba ninguno. */
-    private static final class MissingInputException extends RuntimeException {
-
-        private static final long serialVersionUID = 1L;
-
-        MissingInputException(String prompt) {
-            super("Faltan inputs para: " + prompt);
-        }
     }
 }
